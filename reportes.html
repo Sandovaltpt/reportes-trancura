@@ -1,0 +1,1214 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0f172a">
+<title>Ventas — Ahumados Trancura</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+:root{
+  --bg:#0f172a;
+  --bg2:#1e293b;
+  --card:#1e293b;
+  --card2:#263248;
+  --border:#334155;
+  --pr:#f97316;
+  --pr-dk:#ea6c08;
+  --pr-lt:rgba(249,115,22,.12);
+  --ok:#22c55e;
+  --ok-bg:rgba(34,197,94,.10);
+  --ok-brd:rgba(34,197,94,.25);
+  --er:#ef4444;
+  --er-bg:rgba(239,68,68,.10);
+  --warn:#f59e0b;
+  --warn-bg:rgba(245,158,11,.10);
+  --bl:#38bdf8;
+  --bl-bg:rgba(56,189,248,.10);
+  --pu:#a78bfa;
+  --pu-bg:rgba(167,139,250,.10);
+  --tx:#f1f5f9;
+  --tx2:#94a3b8;
+  --tx3:#64748b;
+  --r:16px;
+  --rs:10px;
+  --sh:0 4px 24px rgba(0,0,0,.35);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{font-size:16px;-webkit-text-size-adjust:100%}
+body{
+  font-family:'Inter',sans-serif;
+  background:var(--bg);
+  color:var(--tx);
+  min-height:100vh;
+  min-height:100dvh;
+  overflow-x:hidden;
+}
+
+/* ── HEADER ── */
+#app-header{
+  position:sticky;
+  top:0;
+  z-index:100;
+  background:rgba(15,23,42,.92);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--border);
+  padding:env(safe-area-inset-top,0) 0 0;
+}
+.hdr-inner{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:12px 16px;
+}
+.hdr-brand{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.hdr-icon{
+  width:36px;height:36px;
+  background:var(--pr-lt);
+  border:1.5px solid rgba(249,115,22,.35);
+  border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:16px;color:var(--pr);
+  flex-shrink:0;
+}
+.hdr-title{font-size:15px;font-weight:800;color:var(--tx)}
+.hdr-sub{font-size:11px;color:var(--tx3);margin-top:1px}
+.hdr-time{
+  font-size:11px;color:var(--tx2);
+  background:var(--bg2);
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:5px 10px;
+  text-align:right;
+  line-height:1.4;
+  flex-shrink:0;
+}
+.hdr-time strong{display:block;font-size:13px;font-weight:800;color:var(--pr)}
+
+/* ── PERIOD TABS ── */
+.period-bar{
+  display:flex;
+  gap:6px;
+  padding:10px 16px;
+  overflow-x:auto;
+  scrollbar-width:none;
+  -webkit-overflow-scrolling:touch;
+}
+.period-bar::-webkit-scrollbar{display:none}
+.ptab{
+  display:inline-flex;align-items:center;gap:5px;
+  padding:7px 14px;
+  border-radius:99px;
+  font-size:12px;font-weight:700;
+  white-space:nowrap;
+  cursor:pointer;
+  border:1.5px solid var(--border);
+  background:var(--bg2);
+  color:var(--tx2);
+  transition:all .15s ease;
+  flex-shrink:0;
+  user-select:none;
+  -webkit-tap-highlight-color:transparent;
+}
+.ptab.active{
+  background:var(--pr);
+  color:#fff;
+  border-color:var(--pr);
+  box-shadow:0 2px 14px rgba(249,115,22,.3);
+}
+.date-wrap{
+  display:none;
+  align-items:center;
+  gap:6px;
+  padding:0 16px 10px;
+}
+.date-wrap.vis{display:flex}
+.date-wrap input[type=date]{
+  flex:1;
+  background:var(--bg2);
+  border:1.5px solid var(--border);
+  border-radius:var(--rs);
+  color:var(--tx);
+  font-family:'Inter',sans-serif;
+  font-size:14px;
+  padding:8px 12px;
+  outline:none;
+}
+.date-wrap input[type=date]:focus{border-color:var(--pr)}
+
+/* ── MAIN CONTENT ── */
+#main-content{
+  padding:12px 16px 100px;
+  max-width:700px;
+  margin:0 auto;
+}
+
+/* ── STATUS BAR ── */
+.status-bar{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding:10px 14px;
+  background:var(--bg2);
+  border:1px solid var(--border);
+  border-radius:12px;
+  margin-bottom:14px;
+  font-size:12px;
+  color:var(--tx2);
+}
+.sdot{
+  width:9px;height:9px;
+  border-radius:50%;
+  background:var(--ok);
+  flex-shrink:0;
+}
+.sdot.off{background:var(--er)}
+.sdot.warn{background:var(--warn)}
+.status-bar .actions{margin-left:auto;display:flex;gap:6px}
+
+/* ── KPI GRID ── */
+.kgrid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  margin-bottom:14px;
+}
+.kcard{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:var(--r);
+  padding:14px;
+  position:relative;
+  overflow:hidden;
+}
+.kcard::before{
+  content:'';
+  position:absolute;
+  top:0;left:0;
+  width:100%;height:3px;
+  background:var(--kclr,var(--pr));
+}
+.ki{
+  width:34px;height:34px;
+  border-radius:9px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:14px;
+  margin-bottom:9px;
+}
+.ki.or{background:rgba(249,115,22,.15);color:var(--pr);--kclr:var(--pr)}
+.ki.gn{background:var(--ok-bg);color:var(--ok);--kclr:var(--ok)}
+.ki.bl{background:var(--bl-bg);color:var(--bl);--kclr:var(--bl)}
+.ki.pu{background:var(--pu-bg);color:var(--pu);--kclr:var(--pu)}
+.ki.ye{background:var(--warn-bg);color:var(--warn);--kclr:var(--warn)}
+.ki.rd{background:var(--er-bg);color:var(--er);--kclr:var(--er)}
+.kl{font-size:10px;color:var(--tx3);text-transform:uppercase;letter-spacing:.5px;font-weight:700;margin-bottom:3px}
+.kv{font-size:18px;font-weight:900;color:var(--tx);line-height:1.1}
+.ks{font-size:10.5px;color:var(--tx3);margin-top:3px}
+
+/* ── BREAKDOWN CARDS ── */
+.brow{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  margin-bottom:14px;
+}
+.bcard{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:var(--r);
+  padding:12px 14px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.bcard-icon{
+  width:38px;height:38px;
+  border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:16px;
+  flex-shrink:0;
+}
+.bcard-lbl{font-size:10px;color:var(--tx3);text-transform:uppercase;letter-spacing:.4px;font-weight:700;margin-bottom:2px}
+.bcard-val{font-size:16px;font-weight:800;color:var(--tx)}
+.bcard-sub{font-size:10px;color:var(--tx3);margin-top:1px}
+
+/* ── CARD ── */
+.card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:var(--r);
+  margin-bottom:14px;
+  overflow:hidden;
+}
+.card-hdr{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px 16px;
+  border-bottom:1px solid var(--border);
+}
+.card-title{font-size:14px;font-weight:700;color:var(--tx);display:flex;align-items:center;gap:8px}
+.card-title i{color:var(--pr)}
+.card-body{padding:0}
+
+/* ── CHART ── */
+.chart-wrap{padding:14px 16px}
+canvas{max-width:100%;display:block;border-radius:8px}
+
+/* ── SALES LIST ── */
+.sale-item{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:12px 16px;
+  border-bottom:1px solid rgba(51,65,85,.5);
+  cursor:pointer;
+  transition:background .12s;
+  -webkit-tap-highlight-color:transparent;
+}
+.sale-item:last-child{border-bottom:none}
+.sale-item:active{background:rgba(249,115,22,.07)}
+.sale-icon{
+  width:36px;height:36px;
+  border-radius:9px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:14px;
+  flex-shrink:0;
+}
+.sale-info{flex:1;min-width:0}
+.sale-rcpt{font-size:12px;font-weight:700;color:var(--tx);font-family:monospace}
+.sale-date{font-size:11px;color:var(--tx3);margin-top:1px}
+.sale-items-txt{font-size:11px;color:var(--tx2);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sale-right{text-align:right;flex-shrink:0}
+.sale-total{font-size:15px;font-weight:800;color:var(--pr)}
+.sale-pay{font-size:10px;color:var(--tx3);margin-top:2px}
+
+/* ── BADGE ── */
+.badge{
+  display:inline-flex;align-items:center;
+  padding:3px 8px;
+  border-radius:99px;
+  font-size:10px;font-weight:700;
+}
+.b-gn{background:var(--ok-bg);color:var(--ok);border:1px solid var(--ok-brd)}
+.b-bl{background:var(--bl-bg);color:var(--bl)}
+.b-pu{background:var(--pu-bg);color:var(--pu)}
+.b-ye{background:var(--warn-bg);color:var(--warn)}
+.b-rd{background:var(--er-bg);color:var(--er)}
+
+/* ── BEST SELLERS ── */
+.bs-item{
+  display:flex;align-items:center;gap:10px;
+  padding:10px 16px;
+  border-bottom:1px solid rgba(51,65,85,.5);
+}
+.bs-item:last-child{border-bottom:none}
+.bs-rank{
+  width:24px;height:24px;
+  border-radius:50%;
+  background:var(--bg);
+  border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  font-size:11px;font-weight:800;color:var(--tx3);
+  flex-shrink:0;
+}
+.bs-rank.top{background:var(--warn-bg);border-color:var(--warn);color:var(--warn)}
+.bs-name{flex:1;font-size:13px;font-weight:600;color:var(--tx);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bs-qty{font-size:11px;color:var(--tx3)}
+.bs-rev{font-size:13px;font-weight:700;color:var(--pr)}
+
+/* ── EMPTY STATE ── */
+.es{
+  text-align:center;
+  padding:36px 20px;
+  color:var(--tx3);
+}
+.es i{font-size:32px;margin-bottom:10px;display:block;opacity:.5}
+.es p{font-size:13px}
+
+/* ── BUTTON ── */
+.btn{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:8px 14px;
+  border-radius:var(--rs);
+  font-family:'Inter',sans-serif;
+  font-size:12px;font-weight:700;
+  cursor:pointer;border:none;
+  transition:all .15s ease;
+  user-select:none;
+  white-space:nowrap;
+  -webkit-tap-highlight-color:transparent;
+}
+.btn-pr{background:var(--pr);color:#fff;box-shadow:0 2px 10px rgba(249,115,22,.3)}
+.btn-pr:active{background:var(--pr-dk)}
+.btn-sc{background:var(--bg2);color:var(--tx2);border:1px solid var(--border)}
+.btn-sc:active{background:var(--card2)}
+.btn-ok{background:var(--ok);color:#fff}
+.btn-sm{padding:6px 10px;font-size:11px}
+.btn-block{width:100%;justify-content:center}
+
+/* ── FIREBASE PANEL ── */
+.fb-panel{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:var(--r);
+  margin-bottom:14px;
+  overflow:hidden;
+}
+.fb-panel-hdr{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px 16px;
+  cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+  user-select:none;
+}
+.fb-panel-hdr-left{display:flex;align-items:center;gap:10px}
+.fb-panel-body{
+  display:none;
+  padding:0 16px 16px;
+  border-top:1px solid var(--border);
+}
+.fb-panel-body.open{display:block}
+.ig{margin-bottom:10px}
+.ig label{display:block;font-size:10px;font-weight:700;color:var(--tx3);margin-bottom:4px;text-transform:uppercase;letter-spacing:.4px}
+.ig input{
+  width:100%;
+  padding:10px 12px;
+  background:var(--bg);
+  border:1.5px solid var(--border);
+  border-radius:var(--rs);
+  color:var(--tx);
+  font-family:'Inter',sans-serif;
+  font-size:14px;
+  outline:none;
+  -webkit-appearance:none;
+}
+.ig input:focus{border-color:var(--pr);box-shadow:0 0 0 3px rgba(249,115,22,.12)}
+.ig input::placeholder{color:var(--tx3)}
+
+/* ── RECEIPT MODAL ── */
+.modal-overlay{
+  position:fixed;inset:0;
+  background:rgba(0,0,0,.7);
+  backdrop-filter:blur(4px);
+  -webkit-backdrop-filter:blur(4px);
+  z-index:200;
+  display:none;
+  align-items:flex-end;
+  justify-content:center;
+  padding:env(safe-area-inset-top,20px) 0 0;
+}
+.modal-overlay.open{display:flex}
+.modal-sheet{
+  background:var(--bg2);
+  border:1px solid var(--border);
+  border-radius:20px 20px 0 0;
+  width:100%;
+  max-width:600px;
+  max-height:88vh;
+  overflow-y:auto;
+  padding-bottom:env(safe-area-inset-bottom,16px);
+  animation:slideUp .25s ease;
+}
+@keyframes slideUp{from{transform:translateY(100%);opacity:.5}to{transform:translateY(0);opacity:1}}
+.modal-drag{
+  width:40px;height:4px;
+  background:var(--border);
+  border-radius:2px;
+  margin:10px auto 14px;
+}
+.modal-hdr{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 16px 14px;
+}
+.modal-title{font-size:16px;font-weight:800;color:var(--tx)}
+.modal-body{padding:0 16px 16px}
+.rcp-wrap{
+  background:var(--bg);
+  border:1px solid var(--border);
+  border-radius:var(--rs);
+  padding:16px;
+  font-family:'Courier New',monospace;
+  font-size:12.5px;
+  color:var(--tx);
+}
+.rcp-head{text-align:center;padding-bottom:12px;border-bottom:2px dashed var(--border)}
+.rcp-store{font-size:15px;font-weight:800;letter-spacing:1px;font-family:'Inter',sans-serif;color:var(--tx)}
+.rcp-tagline{font-size:9px;color:var(--tx3);margin-top:2px;letter-spacing:1px}
+.rcp-num{font-size:12px;font-weight:700;color:var(--pr);margin-top:7px;font-family:'Inter',sans-serif}
+.rcp-date{font-size:10px;color:var(--tx3);margin-top:3px}
+.rcp-section{padding:10px 0;border-bottom:1px dashed var(--border)}
+.rcp-section:last-child{border-bottom:none}
+.rcp-row{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:3px;gap:8px}
+.rcp-row .name{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--tx2)}
+.rcp-row .qty{width:60px;text-align:right;color:var(--tx3);flex-shrink:0}
+.rcp-row .price{width:80px;text-align:right;font-weight:700;flex-shrink:0;color:var(--tx)}
+.rcp-total{display:flex;justify-content:space-between;font-size:14px;font-weight:800;font-family:'Inter',sans-serif;padding:8px 0;border-top:2px solid var(--border);border-bottom:1px dashed var(--border);margin:8px 0;color:var(--tx)}
+.rcp-pay-row{display:flex;justify-content:space-between;margin-bottom:4px;font-size:11.5px;color:var(--tx2)}
+.rcp-pay-row.highlight{font-size:13px;font-weight:800;color:var(--ok);font-family:'Inter',sans-serif}
+.rcp-footer{text-align:center;padding-top:10px;font-size:10px;color:var(--tx3);line-height:1.8}
+
+/* ── TOAST ── */
+#toasts{position:fixed;bottom:80px;left:50%;transform:translateX(-50%);z-index:9999;display:flex;flex-direction:column;gap:7px;width:calc(100% - 32px);max-width:380px;pointer-events:none}
+.toast{background:var(--bg2);border:1.5px solid var(--border);border-radius:12px;padding:12px 16px;font-size:13px;box-shadow:var(--sh);display:flex;align-items:center;gap:10px;animation:tin .2s ease;pointer-events:auto}
+.toast.ok{border-left:4px solid var(--ok)}
+.toast.er{border-left:4px solid var(--er)}
+.toast.inf{border-left:4px solid var(--pr)}
+@keyframes tin{from{transform:translateX(-50%) translateY(20px);opacity:0}to{transform:translateX(0) translateY(0);opacity:1}}
+
+/* ── FAB REFRESH ── */
+#fab-refresh{
+  position:fixed;
+  bottom:calc(env(safe-area-inset-bottom,0px) + 20px);
+  right:20px;
+  width:52px;height:52px;
+  border-radius:50%;
+  background:var(--pr);
+  color:#fff;
+  border:none;
+  font-size:20px;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 4px 20px rgba(249,115,22,.45);
+  cursor:pointer;
+  z-index:50;
+  transition:transform .15s,box-shadow .15s;
+  -webkit-tap-highlight-color:transparent;
+}
+#fab-refresh:active{transform:scale(.92);box-shadow:0 2px 10px rgba(249,115,22,.35)}
+#fab-refresh.spinning i{animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ── LOADING ── */
+.loading{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:14px;padding:60px 20px;color:var(--tx3);
+}
+.spinner{
+  width:36px;height:36px;
+  border:3px solid var(--border);
+  border-top-color:var(--pr);
+  border-radius:50%;
+  animation:spin .7s linear infinite;
+}
+
+/* ── SEPARATOR ── */
+.sep{height:1px;background:var(--border);margin:4px 0}
+.section-label{font-size:11px;font-weight:700;color:var(--tx3);text-transform:uppercase;letter-spacing:.5px;padding:8px 16px 6px}
+
+/* ── SHOW MORE ── */
+.show-more-btn{
+  width:100%;padding:12px;
+  background:none;border:none;
+  color:var(--tx3);font-family:'Inter',sans-serif;
+  font-size:12px;font-weight:600;
+  cursor:pointer;
+  display:flex;align-items:center;justify-content:center;gap:6px;
+  -webkit-tap-highlight-color:transparent;
+}
+.show-more-btn:active{color:var(--pr)}
+
+/* ── RESPONSIVE ── */
+@media(min-width:600px){
+  .kgrid{grid-template-columns:repeat(4,1fr)}
+  .brow{grid-template-columns:repeat(4,1fr)}
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header id="app-header">
+  <div class="hdr-inner">
+    <div class="hdr-brand">
+      <div class="hdr-icon"><i class="fa-solid fa-fire-flame-curved"></i></div>
+      <div>
+        <div class="hdr-title">Ahumados Trancura</div>
+        <div class="hdr-sub">Reporte de Ventas</div>
+      </div>
+    </div>
+    <div class="hdr-time" id="hdr-time">
+      <strong id="hdr-clock">--:--</strong>
+      <span id="hdr-date">cargando...</span>
+    </div>
+  </div>
+
+  <!-- PERIOD TABS -->
+  <div class="period-bar">
+    <div class="ptab active" onclick="setPer('day')" id="pt-day">🕐 Hoy</div>
+    <div class="ptab" onclick="setPer('week')" id="pt-week">📅 Semana</div>
+    <div class="ptab" onclick="setPer('month')" id="pt-month">📆 Mes</div>
+    <div class="ptab" onclick="setPer('all')" id="pt-all">📊 Total</div>
+    <div class="ptab" onclick="setPer('date')" id="pt-date">🗓 Fecha</div>
+  </div>
+  <div class="date-wrap" id="date-wrap">
+    <i class="fa-solid fa-calendar" style="color:var(--tx3);font-size:13px;flex-shrink:0"></i>
+    <input type="date" id="date-input" onchange="renderAll()">
+  </div>
+</header>
+
+<!-- MAIN CONTENT -->
+<div id="main-content">
+
+  <!-- FIREBASE PANEL (oculto — conexión automática) -->
+  <div class="fb-panel" id="fb-panel" style="display:none">
+    <div class="fb-panel-hdr" onclick="toggleFbPanel()" id="fb-panel-hdr">
+      <div class="fb-panel-hdr-left">
+        <div style="width:32px;height:32px;background:var(--bl-bg);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--bl)">
+          <i class="fa-brands fa-google"></i>
+        </div>
+        <div>
+          <div style="font-size:13px;font-weight:700;color:var(--tx)" id="fb-panel-title">Conectar Firebase</div>
+          <div style="font-size:11px;color:var(--tx3)" id="fb-panel-sub">Para cargar datos desde la nube</div>
+        </div>
+      </div>
+      <i class="fa-solid fa-chevron-down" id="fb-chevron" style="color:var(--tx3);transition:transform .2s;font-size:12px"></i>
+    </div>
+    <div class="fb-panel-body" id="fb-panel-body">
+      <div style="padding-top:14px">
+        <div id="fb-status-msg" style="font-size:12px;color:var(--tx3);margin-bottom:12px;padding:10px 12px;background:var(--bg);border-radius:var(--rs);border:1px solid var(--border);line-height:1.6">
+          Conexión automática configurada.
+        </div>
+        <input type="hidden" id="fb-key">
+        <input type="hidden" id="fb-dom">
+        <input type="hidden" id="fb-pid">
+        <input type="hidden" id="fb-aid">
+        <button class="btn btn-sc" onclick="desconectarFB()" id="btn-desconectar" style="display:none"><i class="fa-solid fa-power-off"></i></button>
+        <button id="btn-conectar" style="display:none"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- STATUS -->
+  <div class="status-bar" id="status-bar">
+    <div class="sdot warn" id="sdot"></div>
+    <span id="stxt" style="flex:1">Cargando datos...</span>
+    <div class="actions">
+      <button class="btn btn-sc btn-sm" onclick="sincronizar()" id="btn-sync" style="display:none">
+        <i class="fa-solid fa-rotate"></i> Sync
+      </button>
+    </div>
+  </div>
+
+  <!-- KPI GRID -->
+  <div class="kgrid" id="kgrid">
+    <div class="kcard"><div class="ki or"><i class="fa-solid fa-peso-sign"></i></div><div class="kl">Total</div><div class="kv">—</div><div class="ks">cargando</div></div>
+    <div class="kcard"><div class="ki bl"><i class="fa-solid fa-receipt"></i></div><div class="kl">Boletas</div><div class="kv">—</div><div class="ks">cargando</div></div>
+    <div class="kcard"><div class="ki gn"><i class="fa-solid fa-chart-line"></i></div><div class="kl">Promedio</div><div class="kv">—</div><div class="ks">cargando</div></div>
+    <div class="kcard"><div class="ki ye"><i class="fa-solid fa-tag"></i></div><div class="kl">Descuentos</div><div class="kv">—</div><div class="ks">cargando</div></div>
+  </div>
+
+  <!-- PAYMENT BREAKDOWN -->
+  <div class="brow" id="brow">
+    <div class="bcard">
+      <div class="bcard-icon" style="background:var(--ok-bg);color:var(--ok)"><i class="fa-solid fa-money-bill-wave"></i></div>
+      <div><div class="bcard-lbl">Efectivo</div><div class="bcard-val" id="bv-cash">$0</div><div class="bcard-sub" id="bs-cash">0 ventas</div></div>
+    </div>
+    <div class="bcard">
+      <div class="bcard-icon" style="background:var(--bl-bg);color:var(--bl)"><i class="fa-solid fa-credit-card"></i></div>
+      <div><div class="bcard-lbl">Tarjeta</div><div class="bcard-val" id="bv-card">$0</div><div class="bcard-sub" id="bs-card">0 ventas</div></div>
+    </div>
+    <div class="bcard">
+      <div class="bcard-icon" style="background:var(--pu-bg);color:var(--pu)"><i class="fa-solid fa-building-columns"></i></div>
+      <div><div class="bcard-lbl">Transfer.</div><div class="bcard-val" id="bv-tr">$0</div><div class="bcard-sub" id="bs-tr">0 ventas</div></div>
+    </div>
+    <div class="bcard">
+      <div class="bcard-icon" style="background:var(--er-bg);color:var(--er)"><i class="fa-solid fa-cash-register"></i></div>
+      <div><div class="bcard-lbl">Egresos</div><div class="bcard-val" id="bv-eg">$0</div><div class="bcard-sub" id="bs-eg">0 egresos</div></div>
+    </div>
+  </div>
+
+  <!-- CHART -->
+  <div class="card">
+    <div class="card-hdr">
+      <div class="card-title"><i class="fa-solid fa-chart-bar"></i> Ventas por día</div>
+    </div>
+    <div class="chart-wrap">
+      <canvas id="schart" height="200"></canvas>
+    </div>
+  </div>
+
+  <!-- BEST SELLERS -->
+  <div class="card" id="card-best">
+    <div class="card-hdr">
+      <div class="card-title"><i class="fa-solid fa-trophy" style="color:var(--warn)"></i> Más Vendidos</div>
+      <span id="bs-period" style="font-size:11px;color:var(--tx3)">Hoy</span>
+    </div>
+    <div id="bestsellers"></div>
+  </div>
+
+  <!-- SALES HISTORY -->
+  <div class="card">
+    <div class="card-hdr">
+      <div class="card-title"><i class="fa-solid fa-receipt"></i> Boletas</div>
+      <span id="hist-count" style="font-size:11px;color:var(--tx3)"></span>
+    </div>
+    <div id="sales-list"></div>
+  </div>
+
+</div>
+
+<!-- FAB REFRESH -->
+<button id="fab-refresh" onclick="sincronizar()" title="Actualizar datos">
+  <i class="fa-solid fa-rotate"></i>
+</button>
+
+<!-- RECEIPT MODAL -->
+<div class="modal-overlay" id="modal-rcp" onclick="closeModal()">
+  <div class="modal-sheet" onclick="event.stopPropagation()">
+    <div class="modal-drag"></div>
+    <div class="modal-hdr">
+      <div class="modal-title">Detalle de Boleta</div>
+      <button class="btn btn-sc btn-sm" onclick="closeModal()"><i class="fa-solid fa-times"></i></button>
+    </div>
+    <div class="modal-body" id="modal-rcp-body"></div>
+  </div>
+</div>
+
+<!-- TOAST CONTAINER -->
+<div id="toasts"></div>
+
+<!-- Firebase SDK -->
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+
+<script>
+'use strict';
+
+// ── STATE ─────────────────────────────────────────
+const S = {
+  sales: [],
+  cashEgresses: [],
+  cashStarts: [],
+  per: 'day',
+  fbReady: false,
+  online: navigator.onLine,
+  syncing: false
+};
+
+let FDB = null;
+const LS = { SA:'at_sa', CE:'at_ce', CS:'at_cs', FB:'at_fb' };
+
+// ── FORMATTERS ────────────────────────────────────
+function clp(n){ return '$' + Math.round(n||0).toLocaleString('es-CL'); }
+function fDT(s){ return new Date(s).toLocaleString('es-CL',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}); }
+function fHM(s){ return new Date(s).toLocaleString('es-CL',{hour:'2-digit',minute:'2-digit'}); }
+function fQty(q,u){ if(u==='kg')return(+q||0).toFixed(3)+' kg'; if(u==='g')return(+q||0).toFixed(0)+' g'; return(+q||0)+' und'; }
+function esc(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function localDay(d){ const dt=new Date(d); return `${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,'0')}-${String(dt.getDate()).padStart(2,'0')}`; }
+function wkStart(d){ const dt=new Date(d); const dy=dt.getDay(); dt.setDate(dt.getDate()-(dy===0?6:dy-1)); dt.setHours(0,0,0,0); return dt; }
+
+// ── LOCAL STORAGE ─────────────────────────────────
+function lsLoad(){
+  try {
+    const sa = localStorage.getItem(LS.SA);
+    const ce = localStorage.getItem(LS.CE);
+    const cs = localStorage.getItem(LS.CS);
+    if(sa) S.sales = JSON.parse(sa);
+    if(ce) S.cashEgresses = JSON.parse(ce);
+    if(cs) S.cashStarts = JSON.parse(cs);
+  } catch(_) {}
+}
+function lsSave(){
+  try {
+    localStorage.setItem(LS.SA, JSON.stringify(S.sales));
+    localStorage.setItem(LS.CE, JSON.stringify(S.cashEgresses));
+    localStorage.setItem(LS.CS, JSON.stringify(S.cashStarts));
+  } catch(_) {}
+}
+function getFbCfg(){ try{ const s=localStorage.getItem(LS.FB); return s?JSON.parse(s):null; }catch(_){return null;} }
+function setFbCfg(c){ localStorage.setItem(LS.FB, JSON.stringify(c)); }
+function delFbCfg(){ localStorage.removeItem(LS.FB); }
+
+// ── FIREBASE ──────────────────────────────────────
+async function initFB(cfg){
+  try {
+    if(typeof firebase==='undefined') throw new Error('SDK no disponible');
+    if(firebase.apps.length){ try{ await firebase.app().delete(); }catch(_){} }
+    firebase.initializeApp(cfg);
+    FDB = firebase.firestore();
+    FDB.enablePersistence({synchronizeTabs:false}).catch(()=>{});
+    S.fbReady = true;
+    updStatus();
+    return true;
+  } catch(e) {
+    console.error('FB:', e);
+    toast('Error Firebase: '+e.message, 'er');
+    return false;
+  }
+}
+
+async function dbLoadFB(){
+  if(!S.fbReady||!FDB||!S.online) return;
+  S.syncing = true;
+  updStatus();
+  toast('Sincronizando con Firebase...', 'inf');
+  try {
+    const [ss, ce, cs] = await Promise.all([
+      FDB.collection('sales').orderBy('date','desc').limit(3000).get(),
+      FDB.collection('cashEgresses').orderBy('date','desc').limit(1000).get().catch(()=>({docs:[]})),
+      FDB.collection('cashStarts').orderBy('date','desc').limit(1000).get().catch(()=>({docs:[]}))
+    ]);
+    S.sales = ss.docs.map(d=>d.data());
+    S.cashEgresses = ce.docs.map(d=>d.data());
+    S.cashStarts = cs.docs.map(d=>d.data());
+    lsSave();
+    toast('✓ Datos sincronizados', 'ok');
+    renderAll();
+  } catch(e) {
+    console.error(e);
+    toast('Error al sincronizar: '+e.message, 'er');
+  } finally {
+    S.syncing = false;
+    updStatus();
+  }
+}
+
+// ── PERIOD FILTER ─────────────────────────────────
+function getSalesInPer(){
+  const now = new Date();
+  if(S.per==='day'){ const f=new Date(now.getFullYear(),now.getMonth(),now.getDate()); return S.sales.filter(s=>new Date(s.date)>=f); }
+  if(S.per==='week'){ return S.sales.filter(s=>new Date(s.date)>=wkStart(now)); }
+  if(S.per==='month'){ return S.sales.filter(s=>new Date(s.date)>=new Date(now.getFullYear(),now.getMonth(),1,0,0,0,0)); }
+  if(S.per==='date'){ const d=document.getElementById('date-input').value; return d?S.sales.filter(s=>localDay(new Date(s.date))===d):[]; }
+  return S.sales;
+}
+function getCEInPer(){
+  const now = new Date();
+  let list = [...S.cashEgresses];
+  if(S.per==='day'){ const f=new Date(now.getFullYear(),now.getMonth(),now.getDate()); list=list.filter(e=>new Date(e.date)>=f); }
+  else if(S.per==='week'){ list=list.filter(e=>new Date(e.date)>=wkStart(now)); }
+  else if(S.per==='month'){ list=list.filter(e=>new Date(e.date)>=new Date(now.getFullYear(),now.getMonth(),1,0,0,0,0)); }
+  else if(S.per==='date'){ const d=document.getElementById('date-input').value; if(d)list=list.filter(e=>localDay(new Date(e.date))===d); }
+  return list;
+}
+
+// ── RENDER ────────────────────────────────────────
+let _showAll = false;
+
+function renderAll(){
+  const sales = getSalesInPer();
+  const ceList = getCEInPer();
+  renderKPIs(sales, ceList);
+  renderChart(sales);
+  renderBestSellers(sales);
+  renderSalesList(sales);
+}
+
+function renderKPIs(sales, ceList){
+  const totRev = sales.reduce((s,x)=>s+x.total,0);
+  const cnt = sales.length;
+  const avg = cnt>0 ? totRev/cnt : 0;
+  const discTot = sales.reduce((s,x)=>s+(x.discAmt||0),0);
+
+  const cashSales = sales.filter(s=>s.payM==='cash');
+  const cardSales = sales.filter(s=>s.payM==='card');
+  const trSales   = sales.filter(s=>s.payM==='transfer');
+  const mixSales  = sales.filter(s=>s.payM==='mix');
+
+  const cashTot = cashSales.reduce((s,x)=>s+x.total,0) + mixSales.reduce((s,x)=>s+(x.cashRcv||0),0);
+  const cardTot = cardSales.reduce((s,x)=>s+x.total,0) + mixSales.reduce((s,x)=>s+(x.cardRcv||0),0);
+  const trTot   = trSales.reduce((s,x)=>s+(x.transferRcv||x.total||0),0) + mixSales.reduce((s,x)=>s+(x.transferRcv||0),0);
+  const ceTot   = ceList.reduce((s,e)=>s+e.amount,0);
+
+  document.getElementById('kgrid').innerHTML = `
+    <div class="kcard"><div class="ki or"><i class="fa-solid fa-peso-sign"></i></div><div class="kl">Total Ventas</div><div class="kv">${clp(totRev)}</div><div class="ks">${cnt} boleta${cnt!==1?'s':''}</div></div>
+    <div class="kcard"><div class="ki bl"><i class="fa-solid fa-receipt"></i></div><div class="kl">Transacciones</div><div class="kv">${cnt}</div><div class="ks">Promedio: ${clp(avg)}</div></div>
+    <div class="kcard"><div class="ki gn"><i class="fa-solid fa-money-bill-wave"></i></div><div class="kl">Efectivo Ventas</div><div class="kv" style="color:var(--ok)">${clp(cashTot)}</div><div class="ks">${cashSales.length+mixSales.length} transacciones</div></div>
+    <div class="kcard"><div class="ki ye"><i class="fa-solid fa-tag"></i></div><div class="kl">Descuentos</div><div class="kv">${clp(discTot)}</div><div class="ks">${sales.filter(s=>s.discAmt>0).length} con descuento</div></div>
+  `;
+
+  document.getElementById('bv-cash').textContent = clp(cashTot);
+  document.getElementById('bs-cash').textContent = `${cashSales.length+mixSales.length} ventas`;
+  document.getElementById('bv-card').textContent = clp(cardTot);
+  document.getElementById('bs-card').textContent = `${cardSales.length} ventas`;
+  document.getElementById('bv-tr').textContent   = clp(trTot);
+  document.getElementById('bs-tr').textContent   = `${trSales.length} ventas`;
+  document.getElementById('bv-eg').textContent   = clp(ceTot);
+  document.getElementById('bs-eg').textContent   = `${ceList.length} egreso${ceList.length!==1?'s':''}`;
+}
+
+function renderSalesList(sales){
+  const histCount = document.getElementById('hist-count');
+  const list = document.getElementById('sales-list');
+  const PAY = {cash:'💵 Efectivo',card:'💳 Tarjeta',transfer:'🏦 Transfer.',mix:'🔀 Mixto'};
+  const PAY_CLR = {cash:'b-gn',card:'b-bl',transfer:'b-pu',mix:'b-ye'};
+  const PAY_ICO_CLR = {cash:'var(--ok)',card:'var(--bl)',transfer:'var(--pu)',mix:'var(--warn)'};
+  const PAY_ICO_BG  = {cash:'var(--ok-bg)',card:'var(--bl-bg)',transfer:'var(--pu-bg)',mix:'var(--warn-bg)'};
+  const PAY_ICO     = {cash:'fa-money-bill-wave',card:'fa-credit-card',transfer:'fa-building-columns',mix:'fa-money-bill-transfer'};
+
+  if(!sales.length){
+    histCount.textContent = '';
+    list.innerHTML = '<div class="es"><i class="fa-solid fa-receipt"></i><p>Sin ventas en este período</p></div>';
+    return;
+  }
+
+  const visible = _showAll ? sales : sales.slice(0,20);
+  histCount.textContent = `${sales.length} boleta${sales.length!==1?'s':''}`;
+
+  const rows = visible.map(s=>`
+    <div class="sale-item" onclick="openReceipt('${s.id}')">
+      <div class="sale-icon" style="background:${PAY_ICO_BG[s.payM]||'var(--pr-lt)'};color:${PAY_ICO_CLR[s.payM]||'var(--pr)'}">
+        <i class="fa-solid fa-${PAY_ICO[s.payM]||'receipt'}"></i>
+      </div>
+      <div class="sale-info">
+        <div class="sale-rcpt">${esc(s.receiptNumber)}</div>
+        <div class="sale-date">${fDT(s.date)}</div>
+        <div class="sale-items-txt">${s.items.map(i=>esc(i.name)).join(' · ')}</div>
+      </div>
+      <div class="sale-right">
+        <div class="sale-total">${clp(s.total)}</div>
+        <div class="sale-pay"><span class="badge ${PAY_CLR[s.payM]||'b-gn'}">${PAY[s.payM]||s.payM||'—'}</span></div>
+      </div>
+    </div>
+  `).join('');
+
+  const moreBtn = sales.length>20 && !_showAll
+    ? `<button class="show-more-btn" onclick="_showAll=true;renderAll()"><i class="fa-solid fa-chevron-down"></i> Ver las ${sales.length-20} restantes</button>`
+    : '';
+
+  list.innerHTML = rows + moreBtn;
+}
+
+function renderBestSellers(sales){
+  const map = {};
+  sales.forEach(s=>{
+    s.items.forEach(i=>{
+      if(!map[i.name]) map[i.name] = {name:i.name, qty:0, rev:0};
+      map[i.name].qty += parseFloat(i.qty)||0;
+      map[i.name].rev += i.tot||0;
+    });
+  });
+  const sorted = Object.values(map).sort((a,b)=>b.rev-a.rev).slice(0,8);
+  const labels = {day:'Hoy',week:'Esta semana',month:'Este mes',all:'Total',date:'Fecha'};
+  document.getElementById('bs-period').textContent = labels[S.per]||'';
+
+  if(!sorted.length){
+    document.getElementById('bestsellers').innerHTML = '<div class="es"><i class="fa-solid fa-trophy" style="color:var(--warn)"></i><p>Sin datos</p></div>';
+    return;
+  }
+  document.getElementById('bestsellers').innerHTML = sorted.map((p,i)=>`
+    <div class="bs-item">
+      <div class="bs-rank ${i<3?'top':''}">${i+1}</div>
+      <div class="bs-name">${esc(p.name)}</div>
+      <div class="bs-qty" style="margin-right:8px">${p.qty.toFixed(p.qty%1===0?0:2)}</div>
+      <div class="bs-rev">${clp(p.rev)}</div>
+    </div>
+  `).join('');
+}
+
+// ── CHART ─────────────────────────────────────────
+function renderChart(sales){
+  const cv = document.getElementById('schart');
+  if(!cv) return;
+  const today = localDay(new Date());
+
+  let labels, vals;
+  if(S.per==='day'){
+    labels = [];
+    for(let i=6;i>=0;i--){ const d=new Date(); d.setDate(d.getDate()-i); labels.push(localDay(d)); }
+    const chartSales = (()=>{ const d7=new Date(); d7.setDate(d7.getDate()-6); d7.setHours(0,0,0,0); return S.sales.filter(s=>new Date(s.date)>=d7); })();
+    const byDay = {};
+    chartSales.forEach(s=>{ const d=localDay(new Date(s.date)); byDay[d]=(byDay[d]||0)+s.total; });
+    vals = labels.map(d=>byDay[d]||0);
+  } else {
+    const byDay = {};
+    sales.forEach(s=>{ const d=localDay(new Date(s.date)); byDay[d]=(byDay[d]||0)+s.total; });
+    labels = Object.keys(byDay).sort().slice(-14);
+    vals = labels.map(d=>byDay[d]||0);
+  }
+
+  const dpr = window.devicePixelRatio||1;
+  const cssW = cv.parentElement.offsetWidth - 28;
+  const cssH = 200;
+  cv.style.width  = cssW + 'px';
+  cv.style.height = cssH + 'px';
+  cv.width  = Math.round(cssW*dpr);
+  cv.height = Math.round(cssH*dpr);
+  const ctx = cv.getContext('2d');
+  ctx.scale(dpr,dpr);
+  const W=cssW, H=cssH;
+  ctx.clearRect(0,0,W,H);
+
+  if(!labels.length || !vals.some(v=>v>0)){
+    ctx.fillStyle='#64748b'; ctx.font='500 13px Inter,sans-serif';
+    ctx.textAlign='center'; ctx.textBaseline='middle';
+    ctx.fillText('Sin datos para este período', W/2, H/2);
+    return;
+  }
+
+  const maxV = Math.max(...vals,1);
+  const pad = {l:58,r:14,t:18,b:38};
+  const cW = W-pad.l-pad.r, cH = H-pad.t-pad.b;
+  const n = labels.length;
+  const slot = cW/n;
+  const barW = Math.min(Math.max(slot*0.58,6),44);
+
+  // Grid
+  const gridLines=4;
+  for(let i=0;i<=gridLines;i++){
+    const y=pad.t+(cH/gridLines)*i;
+    const val=maxV-(maxV/gridLines)*i;
+    ctx.beginPath();
+    ctx.strokeStyle=i===gridLines?'#334155':'#1e293b';
+    ctx.lineWidth=i===gridLines?1.5:1;
+    ctx.setLineDash(i===gridLines?[]:[3,4]);
+    ctx.moveTo(pad.l,y); ctx.lineTo(W-pad.r,y); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle='#475569'; ctx.font='500 9px Inter,sans-serif';
+    ctx.textAlign='right'; ctx.textBaseline='middle';
+    const fmt=val>=1000000?'$'+(val/1000000).toFixed(1)+'M':val>=1000?'$'+(val/1000).toFixed(0)+'K':clp(val);
+    ctx.fillText(fmt, pad.l-5, y);
+  }
+
+  // Bars
+  const dayNames=['dom','lun','mar','mié','jue','vie','sáb'];
+  labels.forEach((lbl,i)=>{
+    const v=vals[i];
+    const isToday=S.per==='day'&&lbl===today;
+    const barH=Math.max((v/maxV)*cH, v>0?3:0);
+    const x=pad.l+i*slot+(slot-barW)/2;
+    const y=pad.t+cH-barH;
+    const baseY=pad.t+cH;
+
+    if(barH>2){
+      ctx.save();
+      ctx.shadowColor=isToday?'rgba(249,115,22,0.40)':'rgba(56,189,248,0.25)';
+      ctx.shadowBlur=10;
+      ctx.shadowOffsetY=3;
+      const g=ctx.createLinearGradient(0,y,0,baseY);
+      if(isToday){
+        g.addColorStop(0,'#f97316');
+        g.addColorStop(0.6,'#fb923c');
+        g.addColorStop(1,'rgba(251,146,60,0.6)');
+      } else {
+        g.addColorStop(0,'#38bdf8');
+        g.addColorStop(0.6,'#7dd3fc');
+        g.addColorStop(1,'rgba(125,211,252,0.5)');
+      }
+      ctx.fillStyle=g;
+      ctx.beginPath();
+      if(ctx.roundRect){ ctx.roundRect(x,y,barW,barH,[4,4,0,0]); } else { ctx.rect(x,y,barW,barH); }
+      ctx.fill();
+      ctx.restore();
+    } else if(v===0){
+      ctx.fillStyle=isToday?'rgba(249,115,22,0.15)':'rgba(56,189,248,0.10)';
+      ctx.beginPath();
+      if(ctx.roundRect){ ctx.roundRect(x,baseY-3,barW,3,[2,2,0,0]); } else { ctx.rect(x,baseY-3,barW,3); }
+      ctx.fill();
+    }
+
+    if(v>0){
+      const fmt=v>=1000000?'$'+(v/1000000).toFixed(1)+'M':v>=1000?'$'+(Math.round(v/1000))+'K':clp(v);
+      const inside=barH>22;
+      ctx.font=`700 ${barW>36?9:8}px Inter,sans-serif`;
+      ctx.textAlign='center'; ctx.textBaseline='middle';
+      if(inside){ ctx.fillStyle='rgba(255,255,255,0.9)'; ctx.fillText(fmt,x+barW/2,y+11); }
+      else { ctx.fillStyle=isToday?'#fb923c':'#7dd3fc'; ctx.fillText(fmt,x+barW/2,y-8); }
+    }
+
+    const dt=new Date(lbl+'T12:00:00');
+    let dayLbl;
+    if(S.per==='day'){ dayLbl=isToday?'HOY':dayNames[dt.getDay()].toUpperCase(); }
+    else { dayLbl=lbl.slice(5); }
+    ctx.font=isToday?`700 9px Inter,sans-serif`:`500 8.5px Inter,sans-serif`;
+    ctx.fillStyle=isToday?'#f97316':'#64748b';
+    ctx.textAlign='center'; ctx.textBaseline='top';
+    ctx.fillText(dayLbl, x+barW/2, baseY+6);
+  });
+}
+
+// ── RECEIPT MODAL ─────────────────────────────────
+function openReceipt(id){
+  const sale = S.sales.find(s=>s.id===id);
+  if(!sale) return;
+  const PAY_LBL={cash:'Efectivo',card:'Tarjeta',transfer:'Transferencia',mix:'Pago Mixto'};
+  const body = document.getElementById('modal-rcp-body');
+  body.innerHTML = `
+    <div class="rcp-wrap">
+      <div class="rcp-head">
+        <div class="rcp-store">AHUMADOS TRANCURA</div>
+        <div class="rcp-tagline">PUCÓN · CHILE</div>
+        <div class="rcp-num">${esc(sale.receiptNumber)}</div>
+        <div class="rcp-date">${fDT(sale.date)}</div>
+      </div>
+      <div class="rcp-section">
+        ${sale.items.map(i=>`
+          <div class="rcp-row">
+            <span class="name">${esc(i.name)}</span>
+            <span class="qty">${fQty(i.qty,i.unit)}</span>
+            <span class="price">${clp(i.tot)}</span>
+          </div>
+        `).join('')}
+      </div>
+      <div class="rcp-total"><span>TOTAL</span><span>${clp(sale.total)}</span></div>
+      <div class="rcp-section">
+        <div class="rcp-pay-row"><span>Método</span><span>${PAY_LBL[sale.payM]||sale.payM||'—'}</span></div>
+        ${sale.discAmt>0?`<div class="rcp-pay-row"><span>Descuento</span><span>-${clp(sale.discAmt)}</span></div>`:''}
+        ${sale.cashRcv>0?`<div class="rcp-pay-row highlight"><span>Efectivo recibido</span><span>${clp(sale.cashRcv)}</span></div>`:''}
+        ${sale.change>0?`<div class="rcp-pay-row highlight"><span>Vuelto</span><span style="color:var(--ok)">${clp(sale.change)}</span></div>`:''}
+      </div>
+      <div class="rcp-footer">
+        ¡Gracias por su compra!<br>
+        ${fDT(sale.date)}
+      </div>
+    </div>
+  `;
+  document.getElementById('modal-rcp').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeModal(){
+  document.getElementById('modal-rcp').classList.remove('open');
+  document.body.style.overflow='';
+}
+
+// ── FIREBASE UI ───────────────────────────────────
+let fbPanelOpen = false;
+function toggleFbPanel(){
+  fbPanelOpen = !fbPanelOpen;
+  document.getElementById('fb-panel-body').classList.toggle('open', fbPanelOpen);
+  document.getElementById('fb-chevron').style.transform = fbPanelOpen ? 'rotate(180deg)' : '';
+}
+async function conectarFB(){
+  const key = document.getElementById('fb-key').value.trim();
+  const dom = document.getElementById('fb-dom').value.trim();
+  const pid = document.getElementById('fb-pid').value.trim();
+  const aid = document.getElementById('fb-aid').value.trim();
+  if(!key||!dom||!pid||!aid){ toast('Completa todos los campos','er'); return; }
+  const cfg = {apiKey:key, authDomain:dom, projectId:pid, appId:aid};
+  document.getElementById('btn-conectar').innerHTML='<i class="fa-solid fa-circle-notch fa-spin"></i> Conectando...';
+  document.getElementById('btn-conectar').disabled=true;
+  const ok = await initFB(cfg);
+  document.getElementById('btn-conectar').disabled=false;
+  if(ok){
+    setFbCfg(cfg);
+    updFbUI(true);
+    // Close panel and sync
+    toggleFbPanel();
+    await dbLoadFB();
+  } else {
+    document.getElementById('btn-conectar').innerHTML='<i class="fa-solid fa-cloud-arrow-up"></i> Conectar';
+  }
+}
+function desconectarFB(){
+  if(!confirm('¿Desconectar Firebase?')) return;
+  delFbCfg();
+  S.fbReady=false; FDB=null;
+  updFbUI(false);
+  updStatus();
+  toast('Firebase desconectado','inf');
+}
+function updFbUI(connected){
+  document.getElementById('fb-panel-title').textContent = connected ? '✓ Firebase Conectado' : 'Conectar Firebase';
+  document.getElementById('fb-panel-sub').textContent = connected ? 'Toca para configurar o desconectar' : 'Para cargar datos desde la nube';
+  document.getElementById('btn-conectar').innerHTML = '<i class="fa-solid fa-cloud-arrow-up"></i> Conectar';
+  document.getElementById('btn-desconectar').style.display = connected ? '' : 'none';
+  if(connected){
+    document.getElementById('fb-status-msg').textContent = '✓ Conectado. Datos sincronizados con Firebase.';
+    document.getElementById('fb-status-msg').style.color='var(--ok)';
+  }
+}
+
+// ── STATUS ────────────────────────────────────────
+function updStatus(){
+  const dot = document.getElementById('sdot');
+  const txt = document.getElementById('stxt');
+  const fab = document.getElementById('fab-refresh');
+  const syncBtn = document.getElementById('btn-sync');
+
+  if(S.syncing){
+    dot.className='sdot warn'; txt.textContent='Sincronizando...';
+    fab.classList.add('spinning'); syncBtn.style.display='none';
+    return;
+  }
+  fab.classList.remove('spinning');
+  if(!S.online){ dot.className='sdot off'; txt.textContent='Sin conexión internet'; syncBtn.style.display='none'; return; }
+  if(S.fbReady){ dot.className='sdot'; dot.style.background='var(--ok)'; txt.textContent='Firebase ✓ — Datos en tiempo real'; syncBtn.style.display=''; }
+  else { dot.className='sdot warn'; txt.textContent='Solo datos locales (sin Firebase)'; syncBtn.style.display='none'; }
+}
+
+// ── PERIOD ────────────────────────────────────────
+function setPer(p){
+  _showAll = false;
+  S.per = p;
+  document.querySelectorAll('.ptab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('pt-'+p)?.classList.add('active');
+  const dw = document.getElementById('date-wrap');
+  if(p==='date'){
+    dw.classList.add('vis');
+    if(!document.getElementById('date-input').value) document.getElementById('date-input').value=localDay(new Date());
+  } else { dw.classList.remove('vis'); }
+  renderAll();
+}
+
+// ── SYNC ──────────────────────────────────────────
+async function sincronizar(){
+  if(!S.fbReady){ toast('Conecta Firebase primero','er'); return; }
+  if(!S.online){ toast('Sin conexión a internet','er'); return; }
+  await dbLoadFB();
+}
+
+// ── TOAST ─────────────────────────────────────────
+function toast(msg, type='inf', ms=3000){
+  const c = document.getElementById('toasts');
+  const el = document.createElement('div');
+  el.className=`toast ${type}`;
+  const ic={ok:'check-circle',er:'exclamation-circle',inf:'circle-info'};
+  el.innerHTML=`<i class="fa-solid fa-${ic[type]||'circle-info'}" style="color:${type==='ok'?'var(--ok)':type==='er'?'var(--er)':'var(--pr)'}"></i>${msg}`;
+  c.appendChild(el);
+  setTimeout(()=>{ el.style.opacity='0'; el.style.transition='opacity .3s'; setTimeout(()=>el.remove(),300); },ms);
+}
+
+// ── CLOCK ─────────────────────────────────────────
+function updClock(){
+  const now = new Date();
+  document.getElementById('hdr-clock').textContent = now.toLocaleString('es-CL',{hour:'2-digit',minute:'2-digit'});
+  document.getElementById('hdr-date').textContent  = now.toLocaleString('es-CL',{weekday:'short',day:'2-digit',month:'short'});
+}
+
+// ── FIREBASE CONFIG (hardcodeada — no requiere configuración manual) ──────
+const FB_CONFIG = {
+  apiKey:            'AIzaSyAbKl8vi87_govVTUXiDglrC7y6_fuRl48',
+  authDomain:        'inventario-7adff.firebaseapp.com',
+  projectId:         'inventario-7adff',
+  storageBucket:     'inventario-7adff.firebasestorage.app',
+  messagingSenderId: '331742569406',
+  appId:             '1:331742569406:web:7a59f5a7d9fc0f2f3b4fef'
+};
+
+// ── INIT ──────────────────────────────────────────
+async function init(){
+  updClock(); setInterval(updClock, 30000);
+  lsLoad();
+  renderAll();
+
+  // Ocultar panel de Firebase (ya no es necesario configurar nada)
+  const fbPanel = document.getElementById('fb-panel');
+  if(fbPanel) fbPanel.style.display = 'none';
+
+  // Conectar Firebase automáticamente con config hardcodeada
+  const ok = await initFB(FB_CONFIG);
+  if(ok){
+    updFbUI(true);
+    setFbCfg(FB_CONFIG);
+    await dbLoadFB();
+  }
+
+  updStatus();
+
+  window.addEventListener('online', ()=>{ S.online=true; updStatus(); if(S.fbReady) sincronizar(); });
+  window.addEventListener('offline',()=>{ S.online=false; updStatus(); });
+  // Re-render chart on resize
+  window.addEventListener('resize', ()=>{ renderChart(getSalesInPer()); });
+}
+
+document.addEventListener('DOMContentLoaded', init);
+</script>
+</body>
+</html>
